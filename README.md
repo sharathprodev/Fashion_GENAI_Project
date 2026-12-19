@@ -1,6 +1,6 @@
-# # AI Vision Voice Assistant
+# AI Fashion Stylist
 
-A Python desktop app: ask a spoken question about what your webcam sees, and Gemini answers on screen and aloud.
+A Python desktop app that acts as your personal stylist. Stand in front of your webcam, ask a question out loud, and Gemini looks at your outfit and answers on screen and aloud: outfit feedback, colour matching, whether pieces go together, and a short suggestion.
 
 ## Requirements
 
@@ -32,7 +32,12 @@ $env:GEMINI_API_KEY="your-key"
 python vision_assistant.py
 ```
 
-Click **Ask with Voice**, wait for "Listening...", then speak.
+Stand back so the camera can see your outfit. Click **Ask the Stylist**, wait for "Listening...", then speak. For example:
+
+- "How does this outfit look?"
+- "Do these colours go together?"
+- "Would this work for a job interview?"
+- "What shoes should I wear with this?"
 
 The default model is `gemini-3.8-flash`. To use another, set `GEMINI_MODEL`.
 

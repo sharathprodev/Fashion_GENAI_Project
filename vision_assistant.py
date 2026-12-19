@@ -1,4 +1,4 @@
-"""AI Vision Voice Assistant: ask a spoken question about what your webcam sees."""
+"""AI Fashion Stylist: ask a spoken question about your outfit and get styling feedback from your webcam."""
 
 import os
 import queue
@@ -15,7 +15,16 @@ from google.genai import types
 from PIL import Image, ImageTk
 
 MODEL = os.getenv("GEMINI_MODEL", "gemini-3.8-flash")
-SYSTEM_PROMPT = "Answer in plain text, without Markdown, in at most four sentences."
+SYSTEM_PROMPT = (
+    "You are a friendly personal stylist looking at the person through their "
+    "webcam. Answer their question about what they are wearing: give honest "
+    "outfit feedback, say whether the colours match and whether the pieces go "
+    "together, and end with one short, practical suggestion. If you cannot see "
+    "the outfit clearly, say so and ask them to step back or improve the light. "
+    "Comment only on the clothes and accessories, never on body shape or weight. "
+    "Answer in plain text, without Markdown, in at most four short sentences, "
+    "because your answer is read aloud."
+)
 
 # Queues connect the threads. Only the main thread touches Tkinter,
 # and only the speech thread touches pyttsx3.
@@ -68,11 +77,11 @@ class App:
 
     def _build_ui(self):
         bg, panel = "#1e1e1e", "#2b2b2b"
-        self.root.title("AI Vision Voice Assistant")
+        self.root.title("AI Fashion Stylist")
         self.root.geometry("950x620")
         self.root.configure(bg=bg)
 
-        tk.Label(self.root, text="AI Vision Voice Assistant",
+        tk.Label(self.root, text="AI Fashion Stylist",
                  font=("Segoe UI", 20, "bold"), bg=bg, fg="white").pack(pady=10)
         main = tk.Frame(self.root, bg=bg)
         main.pack(fill="both", expand=True)
@@ -83,7 +92,7 @@ class App:
         right = tk.Frame(main, bg=panel)
         right.pack(side="right", fill="y", padx=10)
 
-        self.button = tk.Button(right, text="Ask with Voice",
+        self.button = tk.Button(right, text="Ask the Stylist",
                                 font=("Segoe UI", 14, "bold"), bg="#4CAF50",
                                 fg="white", command=self.start_request)
         self.button.pack(pady=25)
@@ -92,7 +101,7 @@ class App:
                                font=("Segoe UI", 11), wraplength=320)
         self.status.pack(pady=10)
 
-        tk.Label(right, text="AI Answer", bg=panel, fg="white",
+        tk.Label(right, text="Stylist's Advice", bg=panel, fg="white",
                  font=("Segoe UI", 12)).pack(pady=5)
         self.answer_box = tk.Text(right, height=12, width=36,
                                   font=("Segoe UI", 11), wrap="word",
