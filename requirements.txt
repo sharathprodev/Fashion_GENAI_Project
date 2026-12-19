@@ -1,0 +1,6 @@
+google-genai
+opencv-python
+Pillow
+SpeechRecognition
+PyAudio
+pyttsx3
